@@ -99,9 +99,14 @@ const AppBuilder: React.FC = () => {
   };
 
   const handleSaveToBackend = async () => {
-    if (!selectedResult) return;
+    if (!selectedResult) {
+      alert("No application artifacts found to save. Please generate an app first.");
+      return;
+    }
+    
     setIsSavingToBackend(true);
     try {
+      // 1. Create the Project container
       const project = await api.createProject({
         name: selectedResult.projectName,
         description: selectedResult.architectureSummary,
@@ -109,11 +114,21 @@ const AppBuilder: React.FC = () => {
         techStack: ['TypeScript', 'React', 'Tailwind']
       });
 
-      await api.saveApp(project.id, selectedResult, prompt);
-      console.log(`Project "${project.name}" saved to database.`);
-      alert(`Project "${project.name}" saved to your cloud workspace.`);
-    } catch (err) {
-      console.error("Save failed", err);
+      if (!project || !project.id) {
+        throw new Error("Cloud project creation failed.");
+      }
+
+      // 2. Map the current prompt for the generation record
+      const activePrompt = prompt || "Forged Artifact from Hub History";
+
+      // 3. Save the full application state
+      await api.saveApp(project.id, selectedResult, activePrompt);
+      
+      alert(`Application "${project.name}" saved successfully to ForgeX Cloud!`);
+      navigate('/dashboard');
+    } catch (err: any) {
+      console.error("Save process failed:", err);
+      alert(`Failed to save Application: ${err.message || 'Storage internal error'}. Please try again.`);
     } finally {
       setIsSavingToBackend(false);
     }

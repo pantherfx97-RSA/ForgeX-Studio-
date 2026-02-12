@@ -92,7 +92,7 @@ export interface GeneratedApp {
   architectureSummary: string;
   mode: BuilderMode;
   agentId: AgentType;
-  timestamp: number;
+  timestamp: string;
   files: { path: string; content: string }[];
   isSecure: boolean;
   vulnerabilities?: SecurityVulnerability[];

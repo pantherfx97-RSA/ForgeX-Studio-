@@ -31,7 +31,9 @@ import {
   Layers,
   Monitor,
   Command,
-  Mail
+  Mail,
+  Sparkles,
+  Clock
 } from 'lucide-react';
 import { api } from '../services/api';
 
@@ -43,7 +45,6 @@ const StatCounter: React.FC<{ label: string; value: number; suffix?: string; ico
     const end = value;
     if (start === end) return;
 
-    let totalMilisecondDuraton = 2000;
     const timer = setInterval(() => {
       start += Math.ceil(end / 100);
       if (start >= end) {
@@ -156,7 +157,7 @@ const Landing: React.FC = () => {
           </div>
         </div>
 
-        {/* Dashboard Preview - Upgraded for High Fidelity */}
+        {/* Dashboard Preview */}
         <div className="mt-24 max-w-6xl mx-auto relative group">
           <div className="absolute -inset-1 bg-gradient-to-r from-indigo-500 via-purple-500 to-emerald-500 rounded-[2.5rem] blur-2xl opacity-20 group-hover:opacity-40 transition duration-1000"></div>
           <div className="relative bg-[#0a0a0c] border border-white/10 rounded-[2.5rem] p-4 shadow-2xl overflow-hidden aspect-video">
@@ -592,62 +593,5 @@ const Landing: React.FC = () => {
     </div>
   );
 };
-
-const Sparkles = (props: any) => (
-  <svg
-    {...props}
-    xmlns="http://www.w3.org/2000/svg"
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
-    <path d="M5 3v4" />
-    <path d="M19 17v4" />
-    <path d="M3 5h4" />
-    <path d="M17 19h4" />
-  </svg>
-);
-
-const Clock = (props: any) => (
-  <svg
-    {...props}
-    xmlns="http://www.w3.org/2000/svg"
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <circle cx="12" cy="12" r="10" />
-    <polyline points="12 6 12 12 16 14" />
-  </svg>
-);
-
-const Mail = (props: any) => (
-  <svg
-    {...props}
-    xmlns="http://www.w3.org/2000/svg"
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <rect width="20" height="16" x="2" y="4" rx="2" />
-    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-  </svg>
-);
 
 export default Landing;

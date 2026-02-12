@@ -74,7 +74,7 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
             <div className="space-y-2">
               <div className="flex justify-between items-center ml-1">
                 <label className="text-xs font-bold uppercase tracking-widest text-slate-500">Password</label>
-                <Link to="/forgot-password" size="sm" className="text-xs font-semibold text-indigo-400 hover:text-indigo-300">
+                <Link to="/forgot-password" className="text-xs font-semibold text-indigo-400 hover:text-indigo-300">
                   Forgot?
                 </Link>
               </div>
